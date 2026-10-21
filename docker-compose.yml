@@ -1,0 +1,23 @@
+name: clinicdesk-frontend
+
+# The web app proxies /api/v1/* to the backend (route handler, forwards the client IP). Start the backend repo's compose first:
+# it creates the `clinicdesk-net` network and exposes the API as `api`.
+services:
+  web:
+    build:
+      context: .
+      args:
+        FILES_ORIGIN: ${FILES_ORIGIN:-http://localhost:9055}
+    image: clinicdesk-web:local
+    restart: unless-stopped
+    environment:
+      API_INTERNAL_URL: ${API_INTERNAL_URL:-http://api:4000}
+      TRUST_UPSTREAM_PROXY: ${TRUST_UPSTREAM_PROXY:-false}
+    ports:
+      - '${WEB_PORT:-3070}:3070'
+    networks: [clinicdesk]
+
+networks:
+  clinicdesk:
+    name: clinicdesk-net
+    external: true
