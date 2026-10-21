@@ -8,3 +8,8 @@ Web phases of spec §12 (9: patient portal, 10: staff workspace and admin, 11: p
 - Verified: typecheck, lint, 3 unit tests; Playwright 5/5 against the seeded Docker stack (spec §10 journey: book video visit → intake with two signatures → doctor finds the answers in the chart → SOAP note signed and locked → summary shared → patient reads it → access history shows the doctor; every page per role renders without errors; chain verification + break-glass filter in the audit UI; patients redirected out of the staff workspace), twice back to back.
 - Found & fixed: refresh shared the strict login rate limit, so normal navigation bounced users to the login page (backend fix + test); Next's rewrite proxy dropped the client IP (audit IPs were the web container, rate limit global) → route-handler proxy with anti-spoofing middleware; the chart's appointment cards showed patient-portal links to staff; the e2e TOTP helper reused codes across runs.
 - Next: screenshots, README, final verification.
+
+## Screenshots, docs, final verification (2026-10-22)
+
+- Done: `scripts/screenshots.mjs` (33 views × light/dark incl. phone width), README, calendar toolbar themed, audit filter grid fixed at laptop widths (both found in the screenshot review).
+- Verified: clean-room run from fresh clones of both repos — frontend image healthy in 2 min 14 s, lint, typecheck, unit 3/3, Playwright 5/5 against the clone's seeded stack. CI green (e2e job skipped while private).

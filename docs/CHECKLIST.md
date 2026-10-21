@@ -22,5 +22,5 @@ Legend: `[ ]` pending · `[~]` in progress · `[x]` done & verified.
 ### Tests & docs
 - [x] Unit: idle-timeout rules
 - [x] Playwright: spec §10 journey, per-role page smoke, audit chain UI, role redirect
-- [ ] Screenshots (light/dark, mobile), README, portfolio notes
-- [ ] Clean-room run from fresh clones; CI green
+- [x] Screenshots (light/dark, mobile), README (portfolio notes in the backend repo `docs/portfolio.md`)
+- [x] Clean-room run from fresh clones; CI green
