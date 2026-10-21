@@ -129,3 +129,34 @@
   opacity: 0.45;
   text-decoration: line-through;
 }
+.fc .fc-button-primary {
+  background: var(--card);
+  border-color: var(--input);
+  color: var(--foreground);
+  font-weight: 500;
+  text-transform: capitalize;
+  box-shadow: none;
+}
+.fc .fc-button-primary:hover {
+  background: var(--accent);
+  border-color: var(--input);
+  color: var(--accent-foreground);
+}
+.fc .fc-button-primary:not(:disabled).fc-button-active,
+.fc .fc-button-primary:not(:disabled):active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: var(--primary-foreground);
+}
+.fc .fc-button-primary:disabled {
+  background: var(--muted);
+  border-color: var(--input);
+  color: var(--muted-foreground);
+}
+.fc .fc-button:focus-visible {
+  box-shadow: 0 0 0 2px var(--ring);
+}
+.fc .fc-toolbar-title {
+  font-size: 1.1rem;
+  font-weight: 600;
+}

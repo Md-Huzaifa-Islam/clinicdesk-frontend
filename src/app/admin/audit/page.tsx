@@ -95,7 +95,7 @@ export default function AuditPage() {
       )}
       <Card className="mb-4 p-4">
         <form
-          className="grid gap-3 sm:grid-cols-4 lg:grid-cols-7"
+          className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 2xl:grid-cols-7 [&_input]:min-w-0"
           onSubmit={(e) => {
             e.preventDefault();
             setFilters(draft);
@@ -136,7 +136,7 @@ export default function AuditPage() {
           <Field label="To" htmlFor="f-to">
             <Input id="f-to" type="datetime-local" value={draft.to} onChange={set('to')} />
           </Field>
-          <div className="flex gap-2 sm:col-span-4 lg:col-span-7">
+          <div className="flex flex-wrap gap-2 sm:col-span-2 lg:col-span-4 2xl:col-span-7">
             <Button type="submit">Apply</Button>
             <Button type="button" variant="ghost" onClick={() => (setDraft(EMPTY), setFilters(EMPTY))}>
               Reset
