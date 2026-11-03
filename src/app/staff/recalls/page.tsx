@@ -10,6 +10,7 @@ import { PageHeader } from '@/components/shell/staff-shell';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
+import { QueryError } from '@/components/ui/query-error';
 import { Skeleton } from '@/components/ui/skeleton';
 import { api, errorMessage } from '@/lib/api';
 import { can } from '@/lib/shared';
@@ -45,6 +46,8 @@ export default function RecallsPage() {
       />
       {q.isLoading ? (
         <Skeleton className="h-64" />
+      ) : q.isError ? (
+        <QueryError error={q.error} onRetry={() => q.refetch()} retrying={q.isRefetching} />
       ) : !q.data?.length ? (
         <EmptyState icon={ListChecks} title="Nothing here" description="Follow-ups ordered from visit notes show up in this list." />
       ) : (

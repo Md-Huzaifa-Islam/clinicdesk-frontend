@@ -7,8 +7,9 @@ import { useParams } from 'next/navigation';
 import * as React from 'react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { QueryError } from '@/components/ui/query-error';
 import { Skeleton } from '@/components/ui/skeleton';
-import { api, errorMessage } from '@/lib/api';
+import { api } from '@/lib/api';
 import type { VisitSummary } from '@/lib/types';
 import { fmtDate, fmtDateTime } from '@/lib/utils';
 
@@ -27,7 +28,7 @@ export default function SummaryPage() {
         </Link>
       </Button>
       {q.isLoading && <Skeleton className="h-48" />}
-      {q.isError && <p className="text-destructive">{errorMessage(q.error)}</p>}
+      {q.isError && <QueryError error={q.error} title="Couldn’t load this summary" onRetry={() => q.refetch()} retrying={q.isRefetching} />}
       {q.data && (
         <Card className="p-6">
           <p className="text-sm text-muted-foreground">Visit summary</p>

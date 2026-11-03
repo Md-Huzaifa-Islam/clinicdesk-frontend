@@ -10,6 +10,7 @@ import { Card } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Textarea } from '@/components/ui/input';
 import { Field } from '@/components/ui/label';
+import { QueryError } from '@/components/ui/query-error';
 import { Skeleton } from '@/components/ui/skeleton';
 import { api, errorMessage } from '@/lib/api';
 import type { AccessEvent } from '@/lib/types';
@@ -70,6 +71,8 @@ export default function PrivacyPage() {
         <div className="mt-4">
           {history.isLoading ? (
             <Skeleton className="h-40" />
+          ) : history.isError ? (
+            <QueryError error={history.error} onRetry={() => history.refetch()} retrying={history.isRefetching} />
           ) : rows.length === 0 ? (
             <EmptyState icon={Eye} title="No access recorded" description="Nobody else has opened your record yet." />
           ) : (

@@ -18,6 +18,7 @@ import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Input, Textarea } from '@/components/ui/input';
 import { Field } from '@/components/ui/label';
+import { QueryError } from '@/components/ui/query-error';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { api, ApiError, errorMessage } from '@/lib/api';
@@ -30,7 +31,7 @@ export default function ChartPage() {
   const q = useQuery({ queryKey: ['patient', id], queryFn: () => api<Chart>(`/patients/${id}`), retry: false });
   if (q.isLoading) return <Skeleton className="h-80" />;
   if (q.error instanceof ApiError && q.error.code === 'NO_CARE_RELATIONSHIP') return <BreakGlass patientId={id} onGranted={() => void q.refetch()} />;
-  if (!q.data) return <p className="text-destructive">{errorMessage(q.error)}</p>;
+  if (!q.data) return <QueryError error={q.error} title="Couldn’t open this chart" onRetry={() => void q.refetch()} retrying={q.isRefetching} />;
   return <ChartView chart={q.data} />;
 }
 
@@ -191,6 +192,7 @@ function Visits({ patientId }: { patientId: string }) {
     }
   };
   if (q.isLoading) return <Skeleton className="h-40" />;
+  if (q.isError) return <QueryError error={q.error} onRetry={() => q.refetch()} retrying={q.isRefetching} />;
   if (!q.data?.length) return <EmptyState icon={CalendarPlus} title="No visits" description="This patient has no appointments yet." />;
   return (
     <div className="grid gap-3">
@@ -215,6 +217,7 @@ function Visits({ patientId }: { patientId: string }) {
 function Intake({ patientId }: { patientId: string }) {
   const q = useQuery({ queryKey: ['patient', patientId, 'intake'], queryFn: () => api<IntakeSubmissionView[]>(`/patients/${patientId}/intake`) });
   if (q.isLoading) return <Skeleton className="h-40" />;
+  if (q.isError) return <QueryError error={q.error} onRetry={() => q.refetch()} retrying={q.isRefetching} />;
   if (!q.data?.length) return <EmptyState icon={FileSignature} title="No forms yet" description="Forms the patient completes before visits appear here." />;
   return (
     <div className="grid gap-3">
@@ -239,6 +242,7 @@ function Intake({ patientId }: { patientId: string }) {
 function Notes({ patientId }: { patientId: string }) {
   const q = useQuery({ queryKey: ['patient', patientId, 'encounters'], queryFn: () => api<EncounterListItem[]>(`/patients/${patientId}/encounters`) });
   if (q.isLoading) return <Skeleton className="h-40" />;
+  if (q.isError) return <QueryError error={q.error} onRetry={() => q.refetch()} retrying={q.isRefetching} />;
   if (!q.data?.length) return <EmptyState icon={FileSignature} title="No visit notes" description="Notes appear after a provider starts one from an appointment." />;
   return (
     <ul className="grid gap-3">
@@ -268,6 +272,7 @@ function Notes({ patientId }: { patientId: string }) {
 function Summaries({ patientId }: { patientId: string }) {
   const q = useQuery({ queryKey: ['patient', patientId, 'summaries'], queryFn: () => api<VisitSummary[]>(`/patients/${patientId}/visit-summaries`) });
   if (q.isLoading) return <Skeleton className="h-40" />;
+  if (q.isError) return <QueryError error={q.error} onRetry={() => q.refetch()} retrying={q.isRefetching} />;
   if (!q.data?.length) return <EmptyState icon={Share2} title="No summaries" description="Summaries are written from a signed note and shared with the patient." />;
   return (
     <div className="grid gap-3">
@@ -306,6 +311,8 @@ function Documents({ patientId }: { patientId: string }) {
       </div>
       {q.isLoading ? (
         <Skeleton className="h-32" />
+      ) : q.isError ? (
+        <QueryError error={q.error} onRetry={() => q.refetch()} retrying={q.isRefetching} />
       ) : !q.data?.length ? (
         <EmptyState icon={Share2} title="No documents" description="Uploads from the patient and the clinic appear here." />
       ) : (

@@ -5,6 +5,7 @@ import { FileText } from 'lucide-react';
 import { DocumentRow, UploadDialog } from '@/components/clinic/documents';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
+import { QueryError } from '@/components/ui/query-error';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useAuth } from '@/components/auth/auth-provider';
@@ -26,6 +27,9 @@ export default function DocumentsPage() {
         <UploadDialog endpoint="/me/documents" categories={['LAB', 'ID', 'INSURANCE', 'OTHER']} invalidate={['me', 'documents']} />
       </div>
       {q.isLoading && <Skeleton className="h-40" />}
+      {q.isError && <QueryError error={q.error} title="Couldn’t load your documents" onRetry={() => q.refetch()} retrying={q.isRefetching} />}
+      {q.isSuccess && (
+      <>
       <section className="space-y-2">
         <h2 className="flex items-center gap-2 font-semibold">
           Shared by your care team <Badge variant="secondary">{shared.length}</Badge>
@@ -39,7 +43,7 @@ export default function DocumentsPage() {
             </ul>
           </Card>
         ) : (
-          !q.isLoading && <EmptyState icon={FileText} title="Nothing shared yet" description="Lab results and letters from the clinic appear here." />
+          <EmptyState icon={FileText} title="Nothing shared yet" description="Lab results and letters from the clinic appear here." />
         )}
       </section>
       <section className="space-y-2">
@@ -55,9 +59,11 @@ export default function DocumentsPage() {
             </ul>
           </Card>
         ) : (
-          !q.isLoading && <EmptyState icon={FileText} title="No uploads" description="Upload your insurance card, ID or results from another lab." />
+          <EmptyState icon={FileText} title="No uploads" description="Upload your insurance card, ID or results from another lab." />
         )}
       </section>
+      </>
+      )}
     </div>
   );
 }

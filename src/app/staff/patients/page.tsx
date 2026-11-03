@@ -16,6 +16,7 @@ import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Input } from '@/components/ui/input';
 import { Field } from '@/components/ui/label';
+import { QueryError } from '@/components/ui/query-error';
 import { Skeleton } from '@/components/ui/skeleton';
 import { api, errorMessage } from '@/lib/api';
 import { can } from '@/lib/shared';
@@ -40,6 +41,8 @@ export default function PatientsPage() {
       </div>
       {res.isLoading ? (
         <Skeleton className="h-64" />
+      ) : res.isError ? (
+        <QueryError error={res.error} onRetry={() => res.refetch()} retrying={res.isRefetching} />
       ) : res.data?.length === 0 ? (
         <EmptyState icon={UsersRound} title="No patients found" description="Try a last name, a full date of birth or a full phone number." />
       ) : (

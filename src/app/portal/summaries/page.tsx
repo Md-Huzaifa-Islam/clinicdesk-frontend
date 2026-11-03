@@ -5,6 +5,7 @@ import { NotebookText } from 'lucide-react';
 import Link from 'next/link';
 import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
+import { QueryError } from '@/components/ui/query-error';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Skeleton } from '@/components/ui/skeleton';
 import { api } from '@/lib/api';
@@ -17,6 +18,7 @@ export default function SummariesPage() {
     <div className="space-y-4">
       <h1 className="text-2xl font-semibold tracking-tight">Visit summaries</h1>
       {q.isLoading && <Skeleton className="h-32" />}
+      {q.isError && <QueryError error={q.error} title="Couldn’t load your visit summaries" onRetry={() => q.refetch()} retrying={q.isRefetching} />}
       {q.data?.length === 0 && <EmptyState icon={NotebookText} title="No summaries yet" description="After a visit, your provider can share a plain-language summary here." />}
       <div className="grid gap-3">
         {q.data?.map((s) => (

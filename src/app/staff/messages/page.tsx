@@ -10,6 +10,7 @@ import { ThreadView } from '@/components/clinic/thread-view';
 import { PageHeader } from '@/components/shell/staff-shell';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { QueryError } from '@/components/ui/query-error';
 import { EmptyState } from '@/components/ui/empty-state';
 import { api } from '@/lib/api';
 import type { ThreadSummary } from '@/lib/types';
@@ -39,7 +40,9 @@ function Messages() {
       />
       <div className="grid gap-4 md:grid-cols-[340px_1fr]">
         <div className={selected ? 'hidden md:block' : ''}>
-          {threads.length === 0 && !q.isLoading ? <EmptyState icon={MessagesSquare} title="No conversations" description="Nothing here right now." /> : <ThreadList threads={threads} selected={selected} hrefFor={(id) => `/staff/messages?thread=${id}`} loading={q.isLoading} showPatient />}
+          {q.isError && !q.data ? (
+            <QueryError error={q.error} title="Couldn’t load conversations" onRetry={() => q.refetch()} retrying={q.isRefetching} />
+          ) : threads.length === 0 && !q.isLoading ? <EmptyState icon={MessagesSquare} title="No conversations" description="Nothing here right now." /> : <ThreadList threads={threads} selected={selected} hrefFor={(id) => `/staff/messages?thread=${id}`} loading={q.isLoading} showPatient />}
         </div>
         <Card className={`h-[72dvh] p-4 ${selected ? '' : 'hidden md:block'}`}>
           {selected ? (

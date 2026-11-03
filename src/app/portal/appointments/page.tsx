@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/button';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { EmptyState } from '@/components/ui/empty-state';
+import { QueryError } from '@/components/ui/query-error';
 import { Skeleton } from '@/components/ui/skeleton';
 import { api, errorMessage } from '@/lib/api';
 import { usePolicies } from '@/lib/queries';
@@ -48,11 +49,12 @@ export default function AppointmentsPage() {
         </Button>
       </div>
       {q.isLoading && <Skeleton className="h-40" />}
+      {q.isError && <QueryError error={q.error} title="Couldn’t load your appointments" onRetry={() => q.refetch()} retrying={q.isRefetching} />}
       <section aria-labelledby="upcoming" className="space-y-3">
         <h2 id="upcoming" className="font-semibold">
           Upcoming
         </h2>
-        {!q.isLoading && upcoming.length === 0 && <EmptyState icon={CalendarX2} title="Nothing booked" description="When you book a visit it shows up here." />}
+        {q.isSuccess && upcoming.length === 0 && <EmptyState icon={CalendarX2} title="Nothing booked" description="When you book a visit it shows up here." />}
         {upcoming.map((a) => (
           <AppointmentCard
             key={a.id}

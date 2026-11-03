@@ -16,6 +16,7 @@ import { Dialog, DialogContent } from '@/components/ui/dialog';
 import { EmptyState } from '@/components/ui/empty-state';
 import { NativeSelect, Textarea } from '@/components/ui/input';
 import { Field } from '@/components/ui/label';
+import { QueryError } from '@/components/ui/query-error';
 import { Skeleton } from '@/components/ui/skeleton';
 import { api, errorMessage } from '@/lib/api';
 import { useProviders, useServices } from '@/lib/queries';
@@ -39,6 +40,8 @@ export default function WaitlistPage() {
       <PageHeader title="Waitlist" description="Patients who want an earlier time. When a matching visit is cancelled the entry is flagged and the front desk is notified." actions={write ? <AddDialog /> : undefined} />
       {q.isLoading ? (
         <Skeleton className="h-48" />
+      ) : q.isError ? (
+        <QueryError error={q.error} onRetry={() => q.refetch()} retrying={q.isRefetching} />
       ) : !q.data?.length ? (
         <EmptyState icon={ClipboardList} title="Waitlist is empty" description="Add patients who want to be called if a slot opens." />
       ) : (

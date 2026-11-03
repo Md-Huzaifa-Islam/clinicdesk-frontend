@@ -10,6 +10,7 @@ import { ThreadView } from '@/components/clinic/thread-view';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Dialog, DialogContent } from '@/components/ui/dialog';
+import { QueryError } from '@/components/ui/query-error';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Input, Textarea } from '@/components/ui/input';
 import { Field } from '@/components/ui/label';
@@ -32,7 +33,7 @@ function Messages() {
       </div>
       <div className="grid gap-4 md:grid-cols-[320px_1fr]">
         <div className={selected ? 'hidden md:block' : ''}>
-          {q.data?.length === 0 ? <EmptyState icon={MessagesSquare} title="No messages" description="Start a conversation with your care team." /> : <ThreadList threads={q.data ?? []} selected={selected} hrefFor={(id) => `/portal/messages?thread=${id}`} loading={q.isLoading} />}
+          {q.isError && !q.data ? <QueryError error={q.error} title="Couldn’t load your messages" onRetry={() => q.refetch()} retrying={q.isRefetching} /> : q.data?.length === 0 ? <EmptyState icon={MessagesSquare} title="No messages" description="Start a conversation with your care team." /> : <ThreadList threads={q.data ?? []} selected={selected} hrefFor={(id) => `/portal/messages?thread=${id}`} loading={q.isLoading} />}
         </div>
         <Card className={`h-[70dvh] p-4 ${selected ? '' : 'hidden md:block'}`}>
           {selected ? (

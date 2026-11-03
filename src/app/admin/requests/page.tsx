@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { EmptyState } from '@/components/ui/empty-state';
 import { Input } from '@/components/ui/input';
+import { QueryError } from '@/components/ui/query-error';
 import { Skeleton } from '@/components/ui/skeleton';
 import { api, errorMessage } from '@/lib/api';
 import type { DeletionRequest } from '@/lib/types';
@@ -29,6 +30,8 @@ export default function RequestsPage() {
       <PageHeader title="Account deletion requests" description="Approval closes the portal account (soft delete), ends every session and cancels future visits. Medical records are retained." />
       {q.isLoading ? (
         <Skeleton className="h-40" />
+      ) : q.isError ? (
+        <QueryError error={q.error} onRetry={() => q.refetch()} retrying={q.isRefetching} />
       ) : !q.data?.length ? (
         <EmptyState icon={UserX} title="No requests" description="Patients can ask to close their account from the Privacy page." />
       ) : (

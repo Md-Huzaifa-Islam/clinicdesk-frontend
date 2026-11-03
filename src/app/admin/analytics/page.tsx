@@ -6,6 +6,7 @@ import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAx
 import { PageHeader } from '@/components/shell/staff-shell';
 import { Card } from '@/components/ui/card';
 import { NativeSelect } from '@/components/ui/input';
+import { QueryError } from '@/components/ui/query-error';
 import { Skeleton } from '@/components/ui/skeleton';
 import { api } from '@/lib/api';
 import type { Analytics } from '@/lib/types';
@@ -41,7 +42,9 @@ export default function AnalyticsPage() {
           </NativeSelect>
         }
       />
-      {!a ? (
+      {q.isError && !a ? (
+        <QueryError error={q.error} title="Couldn’t load analytics" onRetry={() => q.refetch()} retrying={q.isRefetching} />
+      ) : !a ? (
         <Skeleton className="h-96" />
       ) : (
         <div className="space-y-4">

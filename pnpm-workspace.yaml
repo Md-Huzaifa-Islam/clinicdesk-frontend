@@ -2,3 +2,6 @@ allowBuilds:
   esbuild: true
   sharp: true
   '@tailwindcss/oxide': true
+# Security floors for transitive dependencies (pnpm audit, 2026-11-03).
+overrides:
+  postcss: ^8.5.32
